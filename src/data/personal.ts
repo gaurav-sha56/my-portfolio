@@ -1,29 +1,19 @@
 export const PERSONAL_INFO = {
   name: "Gaurav Sharma",
   monogram: "GS",
-  role: "AI engineer in the making",
+  role: "AI Engineer & Creative Technologist",
   heroHeadline:
-    "I build agentic AI and LLM products, from the retrieval pipeline to the interface.",
+    "I build agentic AI, local automation, and thoughtful web software.",
+  aboutLead: "Currently building Kurio & Co.",
   aboutParagraphs: [
-    "I’m a B.Tech Computer Science (AI) student at PSIT Kanpur. I learn by building: agents, retrieval pipelines, developer tools and the web apps around them.",
-    "Right now I’m focused on agentic AI and LLM engineering, and I’m looking for an AI engineering internship at an early-stage startup.",
-    "Outside my own projects, I build client work through Kaizenics and run a WhatsApp channel that helps student developers learn.",
+    "I’m a Computer Science (AI) student at PSIT Kanpur, and right now most of my time goes into building Kurio & Co. Before this, I worked as a Software Developer Intern at Safar.",
+    "On the side, I build projects like Taskora, a local voice agent that automates desktop tasks.",
+    "My other AI work includes OpsInsight, a command-line debugging tool that works with multiple AI providers; CommitLens, which helps inspect repository changes and commit context; and ScoutAI, where AI agents research competitors and write the report.",
   ],
-  aboutHighlights: [
-    {
-      label: "2028",
-      detail: "Expected graduation, PSIT Kanpur",
-    },
-    {
-      label: "SIH",
-      detail:
-        "Led backend architecture for a multilingual grievance chatbot, Smart India Hackathon 2026",
-    },
-    {
-      label: "BAH",
-      detail: "ISRO hackathon 2026, urban heat island system with Team Apogee",
-    },
-  ],
+  aboutEducation: "B.Tech Computer Science (AI), PSIT Kanpur · Expected 2028",
   portraitPath: "/photo.png",
+  email: "sharmagaurav1956@gmail.com",
   githubUrl: "https://github.com/gaurav-sha56",
+  linkedinUrl: "https://linkedin.com/in/gaurav-sharma56",
+  resumePath: "/resume/Gaurav-Sharma-Resume.pdf",
 } as const;

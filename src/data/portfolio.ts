@@ -1,14 +1,16 @@
 export interface ProjectItem {
   id: string;
   title: string;
-  category: string;
   description: string;
-  liveUrl?: string;
+  tech: string;
+  imageFile: string;
+  linkUrl?: string;
+  linkLabel?: string;
 }
 
 export interface SkillGroup {
   category: string;
-  items: string[];
+  items: string;
 }
 
 export interface ProcessStep {
@@ -17,70 +19,78 @@ export interface ProcessStep {
 }
 
 /**
- * Exactly four projects in the requested order.
+ * Exactly four projects: Kurio & Co, Party Website, Taskora, CommitLens.
  */
 export const PROJECTS: ProjectItem[] = [
   {
     id: "kurio-and-co",
     title: "Kurio & Co",
-    category: "E-commerce · Client work",
-    description: "Storefront for collectible statement objects.",
-    liveUrl: "https://kurioandco.in",
+    description:
+      "Digital storefront for a contemporary collectible art and dimensional shadow-box brand.",
+    tech: "Next.js, React, Tailwind CSS, GSAP, Lenis",
+    imageFile: "kurio.jpg",
+    linkUrl: "https://kurioandco.in",
+    linkLabel: "Visit site",
   },
   {
     id: "party-website",
     title: "Party Website",
-    category: "Web · Google Sheets",
-    description: "Event site with booking saved to Google Sheets.",
+    description:
+      "Event and party website with an integrated booking flow saved to Google Sheets.",
+    tech: "Responsive Web, Google Sheets",
+    imageFile: "party.jpg",
+    linkUrl: "https://party-website-liard.vercel.app/",
+    linkLabel: "Visit site",
   },
   {
     id: "taskora",
     title: "Taskora",
-    category: "Local AI · Voice agent",
-    description: "Local, privacy-first voice agent for desktop automation.",
+    description:
+      "Privacy-first local voice agent designed for autonomous desktop automation.",
+    tech: "Local AI, Voice Agent, Desktop Automation",
+    imageFile: "taskora.jpg",
+    linkUrl: "https://github.com/gaurav-sha56/taskora",
+    linkLabel: "GitHub",
   },
   {
     id: "commitlens",
     title: "CommitLens",
-    category: "Developer tool",
-    description: "Tool for inspecting repository changes and commits.",
+    description:
+      "Developer tool for inspecting repository changes and commit context.",
+    tech: "Developer Tooling",
+    imageFile: "commitlens.jpg",
+    linkUrl: "https://github.com/gaurav-sha56/commitlens",
+    linkLabel: "GitHub",
   },
 ];
 
 export const SKILLS: SkillGroup[] = [
   {
     category: "AI / LLM",
-    items: [
-      "Agentic AI",
-      "LangChain",
-      "LangGraph",
-      "CrewAI",
-      "RAG",
-      "fine-tuning",
-    ],
+    items: "Agentic AI, LangChain, LangGraph, CrewAI, RAG, Fine-tuning",
   },
   {
-    category: "Web",
-    items: ["FastAPI", "Next.js", "React", "Django"],
+    category: "Web & Backend",
+    items: "FastAPI, Next.js, React, Django",
   },
   {
     category: "Languages",
-    items: ["Python", "C++", "JavaScript", "TypeScript"],
+    items: "Python, C++, JavaScript, TypeScript",
   },
   {
-    category: "Tools",
-    items: ["ChromaDB", "Supabase", "Docker", "Git"],
+    category: "Data & Tools",
+    items: "MongoDB, ChromaDB, Supabase, Docker, Git",
   },
 ];
 
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     title: "Discover",
-    description: "Understand the problem, the user and the limits.",
+    description: "Understand the problem, the user, and the constraints.",
   },
   {
     title: "Design",
-    description: "Map the data flow, agents and system structure.",
+    description: "Map data flow, agent boundaries, and system structure.",
   },
   {
     title: "Build",
@@ -88,6 +98,6 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
   {
     title: "Ship",
-    description: "Test edge cases, measure, deploy.",
+    description: "Test edge cases, refine interactions, and deploy.",
   },
 ];

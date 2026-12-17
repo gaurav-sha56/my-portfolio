@@ -3,6 +3,18 @@
 import React, { useState } from "react";
 import { PERSONAL_INFO } from "@/data/personal";
 
+const PORTFOLIO_LETTERS = [
+  { char: "P", x: 0, width: 118 },
+  { char: "O", x: 120, width: 124 },
+  { char: "R", x: 246, width: 118 },
+  { char: "T", x: 366, width: 108 },
+  { char: "F", x: 476, width: 104 },
+  { char: "O", x: 582, width: 124 },
+  { char: "L", x: 708, width: 100 },
+  { char: "I", x: 810, width: 56 },
+  { char: "O", x: 868, width: 132 },
+] as const;
+
 export function Hero() {
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -10,24 +22,35 @@ export function Hero() {
     <header id="hero" className="hero">
       <svg className="big" viewBox="0 0 1000 285" aria-hidden="true">
         <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient
+            id="g"
+            x1="0"
+            y1="0"
+            x2="0"
+            y2="285"
+            gradientUnits="userSpaceOnUse"
+          >
             <stop offset=".45" stopColor="#d3121d" />
             <stop offset="1" stopColor="#3a0509" />
           </linearGradient>
         </defs>
-        <text
-          x="0"
-          y="270"
-          textLength="1000"
-          lengthAdjust="spacingAndGlyphs"
-          fontFamily="var(--font-anton), Impact, sans-serif"
-          fontSize="300"
-          fill="url(#g)"
-        >
-          PORTFOLIO
-        </text>
+        {PORTFOLIO_LETTERS.map((item, idx) => (
+          <text
+            key={`${item.char}-${idx}`}
+            data-hero-letter
+            x={item.x}
+            y="270"
+            textLength={item.width}
+            lengthAdjust="spacingAndGlyphs"
+            fontFamily="var(--font-anton), Impact, sans-serif"
+            fontSize="300"
+            fill="url(#g)"
+          >
+            {item.char}
+          </text>
+        ))}
       </svg>
-      <div className="photo">
+      <div className="photo" data-hero-photo>
         {imgFailed ? (
           PERSONAL_INFO.monogram
         ) : (
@@ -40,14 +63,18 @@ export function Hero() {
         )}
       </div>
       <div className="intro w">
-        <div className="hi">Hello, I’m</div>
-        <h1>
+        <div className="hi" data-hero-part>
+          Hello, I’m
+        </div>
+        <h1 data-hero-part>
           GAURAV
           <br />
           SHARMA
         </h1>
-        <p className="role">{PERSONAL_INFO.role}</p>
-        <p>{PERSONAL_INFO.heroHeadline}</p>
+        <p className="role" data-hero-part>
+          {PERSONAL_INFO.role}
+        </p>
+        <p data-hero-part>{PERSONAL_INFO.heroHeadline}</p>
       </div>
     </header>
   );

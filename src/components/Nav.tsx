@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
 
 const NAV_ITEMS = [
   { id: "about", label: "About", href: "#about" },
-  { id: "experience", label: "Experience", href: "#experience" },
   { id: "work", label: "Projects", href: "#work" },
+  { id: "experience", label: "Experience", href: "#experience" },
+  { id: "skills", label: "Skills", href: "#skills" },
   { id: "contact", label: "Contact", href: "#contact" },
 ] as const;
 
@@ -37,24 +37,22 @@ export function Nav() {
   }, []);
 
   return (
-    <header className="w">
+    <header data-hero-nav>
       <nav className="site-nav" aria-label="Primary navigation">
-        <span>Gaurav Sharma</span>
+        <a href="#hero" className="nav-brand">
+          Gaurav Sharma
+        </a>
 
         <div className="nav-links">
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeId === item.id;
-            return (
-              <a
-                key={item.id}
-                href={item.href}
-                className={isActive ? "active" : undefined}
-              >
-                {isActive && <span className="nav-dot" aria-hidden="true" />}
-                <span>{item.label}</span>
-              </a>
-            );
-          })}
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.id}
+              href={item.href}
+              className={activeId === item.id ? "active" : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
         </div>
 
         <button
@@ -63,9 +61,8 @@ export function Nav() {
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
         >
-          {menuOpen ? <X size={18} /> : <Menu size={18} />}
+          {menuOpen ? "Close" : "Menu"}
         </button>
       </nav>
 
