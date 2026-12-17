@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { PERSONAL_INFO } from "@/data/personal";
+import { ProximityGroup, ProximityText } from "@/components/ProximityText";
 
 const PORTFOLIO_LETTERS = [
   { char: "P", x: 0, width: 118 },
@@ -63,18 +64,43 @@ export function Hero() {
         )}
       </div>
       <div className="intro w">
-        <div className="hi" data-hero-part>
-          Hello, I’m
-        </div>
-        <h1 data-hero-part>
-          GAURAV
-          <br />
-          SHARMA
-        </h1>
-        <p className="role" data-hero-part>
-          {PERSONAL_INFO.role}
-        </p>
-        <p data-hero-part>{PERSONAL_INFO.heroHeadline}</p>
+        <ProximityGroup className="hero-greeting" data-hero-part>
+          <ProximityText
+            text="Hello, I’m"
+            as="div"
+            className="hi"
+            maxScale={1.25}
+            maxLift={5}
+            radius={150}
+            grouped
+          />
+          <ProximityText
+            text={"GAURAV\nSHARMA"}
+            as="h1"
+            maxScale={1.3}
+            maxLift={6}
+            radius={150}
+            grouped
+          />
+        </ProximityGroup>
+        <ProximityText
+          text={PERSONAL_INFO.role}
+          as="p"
+          className="role"
+          maxScale={1.15}
+          maxLift={2.5}
+          radius={85}
+          popColor="#f3eeee"
+          data-hero-part
+        />
+        <ProximityText
+          text={PERSONAL_INFO.heroHeadline}
+          as="p"
+          maxScale={1.15}
+          maxLift={2.5}
+          radius={85}
+          data-hero-part
+        />
       </div>
     </header>
   );
