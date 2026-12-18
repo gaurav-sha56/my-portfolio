@@ -1,6 +1,5 @@
 import React from "react";
 import { MotionController } from "@/components/MotionController";
-import { Buddy } from "@/components/mascot/Buddy";
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/sections/About";
@@ -13,7 +12,6 @@ import { Contact } from "@/components/sections/Contact";
 export default function HomePage() {
   return (
     <MotionController>
-      <Buddy />
       <Nav />
       <Hero />
       <main>

@@ -400,7 +400,7 @@ export function Buddy() {
     return (
       <div
         aria-hidden="true"
-        className="buddy-layer"
+        className="buddy-layer fixed top-0 left-0 pointer-events-none z-[9999] isolate"
         style={{
           top: "auto",
           left: "auto",
@@ -431,7 +431,7 @@ export function Buddy() {
   return (
     <div
       aria-hidden="true"
-      className="buddy-layer"
+      className="buddy-layer fixed top-0 left-0 pointer-events-none z-[9999] isolate"
       style={{
         transform: `translate3d(${Math.round(pos.x)}px, ${Math.round(pos.y)}px, 0)`,
       }}

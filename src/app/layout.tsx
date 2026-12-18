@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Caveat, Manrope } from "next/font/google";
+import { Buddy } from "@/components/mascot/Buddy";
 import "./globals.css";
 
 const anton = Anton({
@@ -41,7 +42,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${anton.variable} ${caveat.variable} ${manrope.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        <Buddy />
+      </body>
     </html>
   );
 }

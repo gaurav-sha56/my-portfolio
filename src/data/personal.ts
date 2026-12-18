@@ -14,6 +14,7 @@ export const PERSONAL_INFO = {
   portraitPath: "/photo.png",
   email: "sharmagaurav1956@gmail.com",
   githubUrl: "https://github.com/gaurav-sha56",
-  linkedinUrl: "https://linkedin.com/in/gaurav-sharma56",
+  linkedinUrl: "https://linkedin.com/in/gaurav-sharma-9608362b4",
+  instagramUrl: "https://www.instagram.com/gaurav.sharma56/",
   resumePath: "/resume/Gaurav-Sharma-Resume.pdf",
 } as const;

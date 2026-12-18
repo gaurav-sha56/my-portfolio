@@ -31,6 +31,9 @@ export function Experience() {
             <div key={item.id} className="exp-entry" data-reveal>
               <h3 className="exp-name">{item.organization}</h3>
               <p className="body-copy exp-role">{item.role}</p>
+              {item.description ? (
+                <p className="body-copy exp-desc">{item.description}</p>
+              ) : null}
               {item.linkUrl ? (
                 <a
                   href={item.linkUrl}
