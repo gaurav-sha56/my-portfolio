@@ -31,9 +31,32 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Gaurav Sharma, AI engineer",
+  metadataBase: new URL("https://gaurav-sharma-iota.vercel.app"),
+  title: "Gaurav Sharma | Portfolio",
   description:
-    "A dark red and black developer portfolio for Gaurav Sharma with a large poster-style hero, project list, experience, skills, work process and contact links.",
+    "Software engineer: full-stack apps, hosting and scaling, plus agentic AI and LLM projects.",
+  openGraph: {
+    title: "Gaurav Sharma | Portfolio",
+    description:
+      "Software engineer: full-stack apps, hosting and scaling, plus agentic AI and LLM projects.",
+    url: "https://gaurav-sharma-iota.vercel.app",
+    type: "website",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Gaurav Sharma Portfolio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Gaurav Sharma | Portfolio",
+    description:
+      "Software engineer: full-stack apps, hosting and scaling, plus agentic AI and LLM projects.",
+    images: ["/og.png"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
